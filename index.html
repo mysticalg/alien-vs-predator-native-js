@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alien vs Predator · Jaguar browser port</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+ <header><h1>Alien vs Predator</h1><span>Atari Jaguar · JavaScript source port</span></header>
+ <div id="screen"><canvas id="game" width="320" height="254" tabindex="0" aria-label="Alien vs Predator game"></canvas>
+  <div id="launcher"><h2>Three species. One nightmare.</h2><p>The original cartridge’s artwork, levels and reconstructed game logic, running as JavaScript.</p><button id="start">Start game</button><label class="file">Load another copy of the World ROM<input id="rom" type="file" accept=".zip,.j64,.jag,.rom,.bin"></label><p id="status" role="status">World cartridge ready.</p></div>
+ </div>
+ <nav aria-label="Game controls"><button id="pause" disabled>Pause</button><button id="sound" disabled>Sound on</button><button id="full">Fullscreen</button><button id="restart">Restart</button></nav>
+ <div class="presentation"><label>Frame rate <select id="fps"><option value="0">Display rate</option><option value="30">30 FPS</option><option value="60">60 FPS</option><option value="120">120 FPS</option><option value="144">144 FPS</option><option value="240">240 FPS</option></select></label><label><input id="smooth" type="checkbox" checked> Smooth motion</label><output id="fps-live">Gameplay speed: original</output></div>
+ <p class="controls"><b>Move</b> W/S or ↑/↓ &nbsp; <b>Turn</b> A/D or ←/→ &nbsp; <b>Strafe</b> Q/E &nbsp; <b>Fire</b> Space &nbsp; <b>Use</b> F &nbsp; <b>Weapon</b> 1–4 &nbsp; <b>Map</b> M &nbsp; <b>Pause</b> P</p>
+ <details><summary>Jaguar controls, saves &amp; port notes</summary><p>In menus and terminals: arrows to navigate, Space or Z = A, Enter or X = B, Escape or C = C. In gameplay: Z, X, C retain the original three Jaguar actions. Alien attacks use Z/X/C. Tab is Option. Number keys are the original keypad; 8 (or M) toggles the map. P pauses. While paused, Tab opens the original brightness/save menu; choose a save slot and press Enter. Saves stay in this browser.</p><p>This is a native JavaScript source port compiled to JavaScript (wasm2js). It contains no Jaguar CPU emulator and requires no WebAssembly runtime. It uses reconstructed gameplay, renderer, and FullSynth code from <a href="https://github.com/Joshua-1248/Alien-V.S.-Predator-Atari-Jaguar-PC-Port">Joshua-1248’s native port</a>. The title presentation and procedural audio waveforms have upstream fidelity limitations. Full campaigns have not yet been played through in this browser build.</p><p>Game data is decoded in your browser. Saves stay in this browser. See the <a href="https://github.com/mysticalg/alien-vs-predator-native-js">GitHub repository</a> for source, controls and build notes.</p></details>
+ <div id="touch" aria-label="Touch controls"><div><button data-key="ArrowUp">↑</button><button data-key="ArrowLeft">←</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button></div><div><button data-key="KeyZ">A</button><button data-key="Enter">B</button><button data-key="KeyC">C</button><button data-key="Tab">Option</button></div></div>
+<p id="pad-status" role="status">Controller: press a button on your connected pad.</p>
+<details id="pad-help"><summary>Controller buttons &amp; live check</summary><p>Left stick: move and sidestep. Right stick: turn. D-pad: original directions and menus. A / Cross or RT / R2: fire and confirm. X / Square or LT / L2: use / Alien bite. B / Circle: Jaguar C / Alien tail / menu back. LB / RB (L1 / R1): previous / next weapon. Y / Triangle: next weapon. View / Share / Select: Option. Menu / Options / Start: pause. Left-stick click: map.</p><p>In pause, press View / Share / Select to open the original save menu. Highlight a slot and press A / Cross. The browser must have focus; press any controller button once to let it detect the pad.</p><output id="pad-live">No controller input detected.</output></details>
+</main>
+<script src="gamepad.js"></script><script src="render-clock.js"></script><script src="host.js"></script>
+</body></html>

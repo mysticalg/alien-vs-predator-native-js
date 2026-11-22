@@ -1,0 +1,108 @@
+{
+  "build_type": "Native reconstructed C/C++ game, renderer and audio compiled to JavaScript; not a Jaguar CPU emulator",
+  "compiler": "Emscripten 6.0.13, WASM=0, ASYNCIFY=1",
+  "upstream": {
+    "repository": "https://github.com/Joshua-1248/Alien-V.S.-Predator-Atari-Jaguar-PC-Port",
+    "commit": "ae0984c1e13fec7cf8cc853e361f0ec88fba91a9",
+    "approach": "Reconstructed native game and renderer compiled to JavaScript with Emscripten WASM=0. No CPU interpreter or JIT."
+  },
+  "rom_sha256": "b31ca5c2415881ce50d0c076d327297547214a6240f0058b0f225a74f7ce440b",
+  "engine_sha256": "cc187be7b2e574f19ae6f47e19c56f3cfab0d77026563d07fb6e8cd77cfe8e21",
+  "runtime_payloads": [
+    "avp.js",
+    "AVP.j64",
+    "host.js",
+    "gamepad.js",
+    "render-clock.js"
+  ],
+  "resource_checks": {
+    "maps": 15,
+    "authored_actor_lists": 60,
+    "authored_actor_placements": 1020,
+    "panel_textures_decoded": 74
+  },
+  "automated_checks": {
+    "controller_mapping": {
+      "passed": 37,
+      "method": "simulated standard Gamepad API inputs"
+    },
+    "production_controller_motion": {
+      "passed": 27,
+      "method": "production MovePlayer compiled to JS and executed in Node; collision probes isolated"
+    },
+    "display_clock": {
+      "passed": 27,
+      "method": "Frame budgets at 60/120/144/240 Hz opportunities, cap changes, suspension recovery"
+    },
+    "javascript_syntax": "PASS"
+  },
+  "browser_observed": {
+    "title_and_attract_story": "PASS",
+    "species_selection": "PASS",
+    "alien_start": "PASS",
+    "predator_start": "PASS",
+    "marine_start": "PASS: level 3, energy 1000; live play reached score 10000",
+    "keyboard_movement": "PASS",
+    "door_opening": "PASS",
+    "pause_and_original_save_menu": "PASS",
+    "save_reload": "PASS: original pause menu saved Marine into Game 2; after page reload the original Restore Game menu listed Game 2 and restored species 0, level 3 and score 10000.",
+    "audio_pcm_output": "PASS, nonzero stereo samples; listening acceptance not established",
+    "controller_hardware": "PASS for core Xbox One controls: changing axes and player movement observed; user confirmed left stick, right stick and A/RT all respond. Other physical button pathways covered by simulated mapping tests, not individual user acceptance.",
+    "standalone_html": "PASS when served on localhost with its embedded ROM and engine. The in-app automation could not attach to a file:// page, so direct file-origin operation is not established by this test.",
+    "higher_frame_rate": "30 FPS cap and 144 FPS cap selected through live UI; output changed from 30 to approximately 60 FPS, limited by current browser display. Intermediate camera alpha values observed. Gameplay simulation was not multiplied by rendering rate.",
+    "menu_accept_release": "PASS: held title-skip confirmation no longer skips through main menu/character selection; original restore submenu navigated successfully.",
+    "smooth_toggle": "PASS: live checkbox toggled; interpolation disabled/enabled independently of simulation."
+  },
+  "unverified": [
+    "Complete campaign playthroughs",
+    "All level exits and computer/endgame paths",
+    "Exact Jaguar graphics/audio/timing parity",
+    "Mobile touch gameplay",
+    "All physical controller buttons individually; refresh rates above the current approximately 60 Hz browser presentation",
+    "All physical controller buttons individually; refresh rates above the current approximately 60 Hz browser presentation"
+  ],
+  "frame_rate_measurements": [
+    {
+      "cap": 30,
+      "seconds": 42.3345,
+      "game_updates": 424,
+      "updates_per_second": 10.0154720146,
+      "render_fps": 30.0
+    },
+    {
+      "cap": 144,
+      "seconds": 13.3326,
+      "game_updates": 110,
+      "updates_per_second": 8.250453775,
+      "render_fps": 60.0,
+      "note": "Interactive test with live user controller; pauses/foreground scheduling and load were not isolated, so this is not a calibrated simulation performance benchmark. No acceleration observed."
+    },
+    {
+      "cap": "display",
+      "seconds": 41.9593,
+      "game_updates": 399,
+      "updates_per_second": 9.509214882,
+      "render_fps": 60.0,
+      "note": "Restored Marine with live user input; interactive foreground/scheduling conditions not isolated. No acceleration observed."
+    }
+  ],
+  "rendering": {
+    "default": "display refresh via requestAnimationFrame",
+    "caps": [
+      30,
+      60,
+      120,
+      144,
+      240
+    ],
+    "interpolation": [
+      "camera",
+      "creatures",
+      "doors",
+      "first-person weapon movement"
+    ],
+    "simulation_hz": 10,
+    "video_field_hz": 60,
+    "higher_than_60_actual_display": "Not verified on a high-refresh physical display"
+  }
+}
