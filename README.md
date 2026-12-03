@@ -39,3 +39,5 @@ Full campaign completion and exact Jaguar graphics/audio/timing parity remain un
 Original and reconstructed game materials retain their respective rights and notices. This publication does not apply a blanket permissive license to original-derived material. See [LICENSE](LICENSE.md), [CREDITS](CREDITS.md), [PROVENANCE](PROVENANCE.md) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Additional upstream notices are retained inside the source archive.
 
 [Buy me a coffee](https://buymeacoffee.com/dhooksterm)
+
+Donate with crypto — Solana (SOL): `G7UcLGoFL8fMuJk1D2eHBCtX8sLYedLZygg4kmK9Kwuw`
